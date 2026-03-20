@@ -1,0 +1,22 @@
+import { db } from "@/lib/db"
+
+export async function GET(){
+
+try{
+
+const [rows] = await db.query("SELECT * FROM products")
+
+return Response.json(rows)
+
+}catch(error){
+
+console.log("DB error:",error)
+
+return Response.json(
+{ error:"Database error" },
+{ status:500 }
+)
+
+}
+
+}
